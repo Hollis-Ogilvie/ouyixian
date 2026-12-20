@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIMER</title>
+  <meta name="description" content="A minimalist silent visual countdown timer with customizable dial scale, analog wedge, and gentle visual alerts." />
+
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <!-- Tailwind CSS -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-1{inset:.25rem}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-0{right:0}.right-4{right:1rem}.top-0{top:0}.top-4{top:1rem}.top-5{top:1.25rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[55\]{z-index:55}.z-\[80\]{z-index:80}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\/2{height:50%}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.min-h-\[100dvh\]{min-height:100dvh}.w-1\/2{width:50%}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\[132px\]{min-width:132px}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-2{--tw-translate-y:-0.5rem}.translate-x-full{--tw-translate-x:100%}.translate-x-full,.translate-y-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}.cursor-pointer{cursor:pointer}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-tl-full{border-top-left-radius:9999px}.border{border-width:1px}.border-0{border-width:0}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-black\/5{border-color:rgba(0,0,0,.05)}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/75{background-color:hsla(0,0%,100%,.75)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-zinc-100{--tw-bg-opacity:1;background-color:rgb(244 244 245/var(--tw-bg-opacity,1))}.bg-zinc-100\/70{background-color:hsla(240,5%,96%,.7)}.bg-zinc-100\/80{background-color:hsla(240,5%,96%,.8)}.bg-zinc-200\/80{background-color:hsla(240,6%,90%,.8)}.bg-zinc-50\/70{background-color:hsla(0,0%,98%,.7)}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.bg-zinc-900\/90{background-color:rgba(24,24,27,.9)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216/var(--tw-text-opacity,1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170/var(--tw-text-opacity,1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122/var(--tw-text-opacity,1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91/var(--tw-text-opacity,1))}.text-zinc-600\/90{color:rgba(82,82,91,.9)}.text-zinc-700{--tw-text-opacity:1;color:rgb(63 63 70/var(--tw-text-opacity,1))}.text-zinc-800{--tw-text-opacity:1;color:rgb(39 39 42/var(--tw-text-opacity,1))}.text-zinc-900{--tw-text-opacity:1;color:rgb(24 24 27/var(--tw-text-opacity,1))}.accent-zinc-900{accent-color:#18181b}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px)}.backdrop-blur-2xl,.backdrop-blur-\[2px\]{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-xl{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:border-zinc-900:hover{--tw-border-opacity:1;border-color:rgb(24 24 27/var(--tw-border-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-zinc-100:hover{--tw-bg-opacity:1;background-color:rgb(244 244 245/var(--tw-bg-opacity,1))}.hover\:bg-zinc-200:hover{--tw-bg-opacity:1;background-color:rgb(228 228 231/var(--tw-bg-opacity,1))}.hover\:bg-zinc-200\/70:hover{background-color:hsla(240,6%,90%,.7)}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42/var(--tw-bg-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.hover\:text-zinc-950:hover{--tw-text-opacity:1;color:rgb(9 9 11/var(--tw-text-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-zinc-900:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(24 24 27/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}</style>
+  <!-- Preload Self-Hosted Fonts -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+
+
+
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 100 800;
+      font-display: swap;
+      src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+    }
+
+    :root {
+      --desk-color: #111827;
+      --bezel-color: #18181b;
+      --dial-color: #09090b;
+      --tick-color: #fef3c7;
+      --wedge-color: #d97706;
+      --accent-glow: rgba(225, 29, 72, 0.55);
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      --glare-x: 35%;
+      --glare-y: 25%;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--desk-color);
+      color: #18181b;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    /* Desk subtle ambient lighting */
+    .desk-surface {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(0, 0, 0, 0.14) 0%, transparent 55%);
+    }
+
+    /* 3D Perspective Stage */
+    .clock-stage {
+      perspective: 1200px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Physical Clock Chassis */
+    .clock-chassis {
+      position: relative;
+      width: min(86vw, 460px);
+      height: min(86vw, 460px);
+      background-color: var(--bezel-color);
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transform-style: preserve-3d;
+      transition:
+        border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.14s ease-out;
+      /* Realistic multi-layered desk shadow & matte casing bevel */
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.38),
+        0 14px 28px -10px rgba(0, 0, 0, 0.24),
+        0 4px 10px -2px rgba(0, 0, 0, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.22),
+        inset 2px 0 4px rgba(255, 255, 255, 0.18),
+        inset -2px 0 4px rgba(0, 0, 0, 0.14);
+      padding: 6.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle brushed/matte industrial sheen on chassis */
+    .clock-chassis::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.04) 42%,
+        rgba(0, 0, 0, 0.03) 60%,
+        rgba(0, 0, 0, 0.16) 100%
+      );
+      pointer-events: none;
+    }
+
+    .chassis-square {
+      border-radius: 14%;
+    }
+
+    .chassis-round {
+      border-radius: 50%;
+    }
+
+    /* Recessed Metallic/Resin Inner Ring */
+    .clock-bezel-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 2.8%;
+      background: linear-gradient(145deg, rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.32));
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.35),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.35),
+        0 1px 2px rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Recessed Analog Dial Face */
+    .clock-dial-well {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--dial-color);
+      box-shadow:
+        inset 0 8px 22px rgba(0, 0, 0, 0.22),
+        inset 0 2px 6px rgba(0, 0, 0, 0.14),
+        inset 0 -4px 12px rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      transition: background-color 0.35s ease;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .clock-dial-well:active {
+      cursor: grabbing;
+    }
+
+    /* Curved Glass Lens & Dynamic Specular Glare */
+    .glass-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 25;
+      background:
+        radial-gradient(
+          circle at var(--glare-x) var(--glare-y),
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(255, 255, 255, 0.08) 28%,
+          rgba(255, 255, 255, 0) 62%
+        ),
+        linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(255, 255, 255, 0.02) 38%,
+          transparent 48%,
+          rgba(0, 0, 0, 0.06) 100%
+        );
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Recessed LCD/OLED Digital Sub-Display */
+    .lcd-window {
+      position: absolute;
+      left: 50%;
+      bottom: 18%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: linear-gradient(180deg, #111418 0%, #1c2128 100%);
+      border-radius: 8px;
+      padding: 4px 10px;
+      min-width: 108px;
+      text-align: center;
+      box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+        0 1px 0 rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .lcd-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      text-shadow: 0 0 8px rgba(248, 250, 252, 0.35);
+      line-height: 1.15;
+    }
+
+    .lcd-finish {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    /* Physical Center Knob */
+    .center-knob-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14.5%;
+      height: 14.5%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-knob {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3f3f46 0%, #18181b 70%, #09090b 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.38),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-knob-cap {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #27272a, #111113);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.22),
+        0 1px 2px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .center-knob-notch {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 36%;
+      border-radius: 2px;
+      background: var(--wedge-color);
+      box-shadow: 0 0 6px var(--accent-glow);
+    }
+
+    /* Corner industrial screw details on square chassis */
+    .chassis-screw {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.45), rgba(0, 0, 0, 0.25));
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      opacity: 0.45;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .chassis-round .chassis-screw {
+      opacity: 0;
+    }
+
+    /* Visual Completion Effects */
+    /* 1. Ambient Edge Glow */
+    #effect-edge-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #effect-edge-glow.active {
+      opacity: 1;
+      animation: ambientBreath 1.8s ease-in-out infinite;
+    }
+
+    @keyframes ambientBreath {
+      0%, 100% {
+        box-shadow: inset 0 0 70px 18px var(--accent-glow);
+      }
+      50% {
+        box-shadow: inset 0 0 150px 42px var(--accent-glow);
+      }
+    }
+
+    /* 2. Shockwave Ripples */
+    .ripple-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid var(--wedge-color);
+      transform: translate(-50%, -50%) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .ripples-active .ripple-ring {
+      animation: shockwavePulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    .ripples-active .ripple-ring:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .ripples-active .ripple-ring:nth-child(3) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes shockwavePulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.85;
+        border-width: 5px;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.68);
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+
+    /* 3. Dial & Bezel Pulse */
+    .bezel-pulse-active {
+      animation: bezelAlertPulse 1.1s ease-in-out infinite !important;
+    }
+
+    @keyframes bezelAlertPulse {
+      0%, 100% {
+        box-shadow:
+          0 32px 64px -16px rgba(0, 0, 0, 0.38),
+          0 0 0 0px var(--accent-glow),
+          inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+      50% {
+        box-shadow:
+          0 32px 64px -16px rgba(0, 0, 0, 0.38),
+          0 0 55px 18px var(--accent-glow),
+          inset 0 0 24px var(--accent-glow);
+      }
+    }
+
+    /* Drag Floating Readout */
+    #drag-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      transform: translate(-50%, -135%);
+      transition: opacity 0.15s ease;
+    }
+
+    /* Zen Mode Transitions */
+    body.zen-mode .zen-hide {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-10px);
+    }
+
+    body.zen-mode .zen-bottom-bar {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    body.zen-mode .zen-bottom-hover-zone:hover .zen-bottom-bar,
+    body.zen-mode .zen-bottom-bar:focus-within {
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar for Drawers */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 999px;
+    }
+
+    /* SVG Interactive Handles */
+  </style>
+</head>
+<body class="desk-surface flex flex-col justify-between min-h-[100dvh] relative overflow-x-hidden">
+
+  <!-- Full-Screen Ambient Edge Glow Overlay -->
+  <div id="effect-edge-glow"></div>
+
+  <!-- Full-Screen Particle Burst Canvas -->
+  <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-45"></canvas>
+
+  <!-- Floating Drag Tooltip -->
+  <div id="drag-tooltip" class="opacity-0 bg-zinc-900/90 text-white backdrop-blur-md px-3 py-1.5 rounded-xl shadow-xl border border-white/15 text-xs font-mono tracking-wide whitespace-nowrap">
+    25:00
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- Top Navigation & Quick Mode Bar -->
+  <header class="zen-hide transition-all duration-300 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-30">
+    <!-- Left: Status & Quick Mode Switcher -->
+    <div class="flex items-center gap-2 bg-white/75 backdrop-blur-md border border-black/10 rounded-2xl p-1.5 shadow-sm">
+      <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 text-white shadow-sm">
+        Attention Is All You Need 
+      </span>
+    </div>
+
+    <!-- Right: Action Icons -->
+    <div class="flex items-center gap-2">
+      <!-- Max Duration Quick Pill -->
+      <div class="hidden sm:flex items-center gap-1.5 bg-white/75 backdrop-blur-md border border-black/10 rounded-2xl px-3 py-1.5 shadow-sm text-xs font-medium text-zinc-700">
+        <label for="quick-max-select" class="text-zinc-500">Scale</label>
+        <select id="quick-max-select" class="bg-transparent font-bold text-zinc-900 focus:outline-none cursor-pointer">
+          <option value="15">15 m</option>
+          <option value="30">30 m</option>
+          <option value="45">45 m</option>
+          <option value="60">60 m</option>
+          <option value="90">90 m</option>
+          <option value="120" selected>120 m</option>
+        </select>
+      </div>
+
+      <!-- History Drawer Button -->
+      <button id="btn-history" title="Session History" class="p-2.5 rounded-2xl bg-white/75 hover:bg-white backdrop-blur-md border border-black/10 shadow-sm text-zinc-700 hover:text-zinc-950 transition-all active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+        </svg>
+      </button>
+
+      <!-- Zen Mode Button -->
+      <button id="btn-zen" title="Zen Mode (F)" class="p-2.5 rounded-2xl bg-white/75 hover:bg-white backdrop-blur-md border border-black/10 shadow-sm text-zinc-700 hover:text-zinc-950 transition-all active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+        </svg>
+      </button>
+
+      <!-- Settings Drawer Button -->
+      <button id="btn-settings" title="Settings (S)" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white shadow-md transition-all active:scale-95 text-sm font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden sm:inline">Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Center Stage: Physical Clock -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-2 relative z-20">
+    <!-- Completion Banner (click to dismiss) -->
+    <div id="alert-banner" class="hidden mb-4 px-5 py-2 rounded-full bg-zinc-900/90 text-white backdrop-blur-md shadow-xl border border-white/20 text-sm font-medium flex items-center gap-3 cursor-pointer animate-bounce">
+      <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+      <span id="alert-banner-text">Time's up — click to dismiss</span>
+    </div>
+
+    <div class="clock-stage" id="clock-stage">
+      <!-- Shockwave Ripples Container -->
+      <div id="ripple-container" class="absolute inset-0 pointer-events-none">
+        <div class="ripple-ring"></div>
+        <div class="ripple-ring"></div>
+        <div class="ripple-ring"></div>
+      </div>
+
+      <!-- Physical Clock Chassis -->
+      <div id="clock-chassis" class="clock-chassis chassis-square">
+        <!-- Subtle Industrial Corner Screws (visible in square mode) -->
+        <div class="chassis-screw top-4 left-4"></div>
+        <div class="chassis-screw top-4 right-4"></div>
+        <div class="chassis-screw bottom-4 left-4"></div>
+        <div class="chassis-screw bottom-4 right-4"></div>
+
+        <!-- Beveled Inner Bezel Ring -->
+        <div class="clock-bezel-ring">
+          <!-- Recessed Dial Well -->
+          <div id="clock-dial-well" class="clock-dial-well">
+            <!-- SVG Analog Clock Dial & Interactive Wedge -->
+            <svg id="clock-svg" viewBox="0 0 400 400" class="w-full h-full block">
+              <defs>
+                <!-- Glossy Wedge Radial Gradient -->
+                <radialGradient id="wedge-gloss-grad" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+                  <stop offset="55%" stop-color="#ffffff" stop-opacity="0.04" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+                </radialGradient>
+
+                <!-- Overtime Striped Pattern -->
+                <pattern id="overtime-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="12" height="12" fill="#f59e0b" fill-opacity="0.22" />
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="#ef4444" stroke-width="5" stroke-opacity="0.72" />
+                </pattern>
+
+                <!-- Drop shadow for active hand -->
+                <filter id="hand-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.35" />
+                </filter>
+              </defs>
+
+              <!-- Layer 1: Dial Ticks & Numerals (rendered dynamically via JS) -->
+              <g id="svg-dial-marks"></g>
+
+              <!-- Layer 2: Milestones / Buffer Zones -->
+              <g id="svg-milestones"></g>
+
+              <!-- Layer 3: Overtime Wedge (if enabled and in overtime) -->
+              <path id="svg-overtime-wedge" d="" fill="url(#overtime-stripes)" opacity="0" />
+
+              <!-- Layer 4: Active Countdown Wedge -->
+              <path id="svg-wedge-base" d="" fill="var(--wedge-color)" />
+              <path id="svg-wedge-gloss" d="" fill="url(#wedge-gloss-grad)" pointer-events="none" />
+
+              <!-- Layer 6: Leading Edge Sweep Indicator Hand -->
+              <g id="svg-leading-hand" filter="url(#hand-shadow)" pointer-events="none">
+                <line id="leading-hand-line" x1="200" y1="200" x2="200" y2="38" stroke="#18181b" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+            </svg>
+
+            <!-- Recessed Digital LCD/OLED Sub-Display -->
+            <div id="lcd-window" class="lcd-window">
+              <div id="lcd-time" class="lcd-time">46:00</div>
+              <div id="lcd-finish" class="lcd-finish">Ends --:--</div>
+            </div>
+
+            <!-- Tactile Physical Center Knob -->
+            <div class="center-knob-wrapper">
+              <div id="center-knob" class="center-knob">
+                <div class="center-knob-cap">
+                  <div class="center-knob-notch"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curved Glass Reflection Overlay -->
+            <div id="glass-lens" class="glass-lens"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Hint Under Clock -->
+    <p id="mode-hint" class="zen-hide transition-all duration-300 mt-4 text-xs sm:text-sm text-zinc-600/90 font-medium text-center px-4">
+      Drag dial to set time · Space to start
+    </p>
+  </main>
+
+  <!-- Bottom Control Dock (Auto-hides in Zen Mode until hovered) -->
+  <footer class="zen-bottom-hover-zone w-full flex justify-center px-4 pb-6 pt-2 z-30">
+    <div class="zen-bottom-bar flex items-center gap-3 bg-white/80 backdrop-blur-xl border border-black/10 shadow-lg rounded-3xl px-4 py-2.5">
+      <!-- Reset Button -->
+      <button id="btn-reset" title="Reset (R)" class="p-3 rounded-2xl text-zinc-700 hover:bg-zinc-200/70 transition-all active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+
+      <!-- Main Play / Pause Button -->
+      <button id="btn-play-pause" class="flex items-center justify-center gap-2 min-w-[132px] px-6 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold shadow-md transition-all active:scale-95">
+        <svg id="icon-play" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+        <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+        <span id="play-pause-label">START</span>
+      </button>
+
+      <!-- Quick +5 min Button -->
+      <button id="btn-add-5" title="Add 5 min" class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-zinc-700 hover:bg-zinc-200/70 transition-all active:scale-95">
+        +5 min
+      </button>
+
+      <!-- Exit Zen Button (only shown in Zen mode) -->
+      <button id="btn-exit-zen" title="Exit Zen Mode (F / Esc)" class="hidden p-3 rounded-2xl text-zinc-700 hover:bg-zinc-200/70 transition-all active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Glassmorphic Settings Panel -->
+  <div id="settings-backdrop" class="fixed inset-0 bg-black/25 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="settings-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white/90 backdrop-blur-2xl shadow-2xl border-l border-black/10 z-[55] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-black/10 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-zinc-900">Preferences</h2>
+        <p class="text-xs text-zinc-500">Changes save automatically</p>
+      </div>
+      <button id="btn-close-settings" aria-label="Close settings" class="p-2 rounded-xl hover:bg-zinc-200/70 text-zinc-600 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Settings Tabs -->
+    <div class="px-4 pt-3 pb-2 border-b border-black/5 flex gap-1 overflow-x-auto">
+      <button data-tab="appearance" class="settings-tab flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold">Style</button>
+      <button data-tab="mechanics" class="settings-tab flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold">Timer</button>
+      <button data-tab="effects" class="settings-tab flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold">Alerts</button>
+      <button data-tab="advanced" class="settings-tab flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold">Advanced</button>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-6 space-y-6">
+
+      <!-- TAB 1: 時鐘外觀 -->
+      <div id="tab-appearance" class="tab-panel space-y-6">
+        <!-- Curated Material Themes -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">Material Themes</label>
+          <div id="theme-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Chassis Shape -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Case Shape</label>
+          <div class="grid grid-cols-2 gap-2 bg-zinc-100 p-1 rounded-2xl">
+            <button data-shape="square" class="shape-btn py-2 rounded-xl text-xs font-semibold">Rounded Square</button>
+            <button data-shape="round" class="shape-btn py-2 rounded-xl text-xs font-semibold">Classic Round</button>
+          </div>
+        </div>
+
+        <!-- Individual Color Pickers -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">Custom Palette</label>
+          <div class="space-y-2.5 bg-zinc-100/70 p-3.5 rounded-2xl border border-black/5">
+            <div class="flex items-center justify-between">
+              <label for="color-wedge" class="text-sm font-medium text-zinc-700">Timer Wedge</label>
+              <input type="color" id="color-wedge" class="w-9 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+            </div>
+            <div class="flex items-center justify-between">
+              <label for="color-bezel" class="text-sm font-medium text-zinc-700">Case</label>
+              <input type="color" id="color-bezel" class="w-9 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+            </div>
+            <div class="flex items-center justify-between">
+              <label for="color-dial" class="text-sm font-medium text-zinc-700">Dial Face</label>
+              <input type="color" id="color-dial" class="w-9 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+            </div>
+            <div class="flex items-center justify-between">
+              <label for="color-tick" class="text-sm font-medium text-zinc-700">Ticks & Numerals</label>
+              <input type="color" id="color-tick" class="w-9 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+            </div>
+            <div class="flex items-center justify-between">
+              <label for="color-desk" class="text-sm font-medium text-zinc-700">Desk Surface</label>
+              <input type="color" id="color-desk" class="w-9 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Visual Toggles -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500">Surface Details</label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Wedge Gloss</div>
+              <div class="text-xs text-zinc-500">Matte finish when off</div>
+            </div>
+            <input type="checkbox" id="toggle-gloss" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">3D Tilt & Glass Glare</div>
+              <div class="text-xs text-zinc-500">Subtle depth and cursor-tracked glare</div>
+            </div>
+            <input type="checkbox" id="toggle-tilt" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-emibold text-zinc-800">Digital LCD</div>
+              <div class="text-xs text-zinc-500">Remaining time and end timestamp</div>
+            </div>
+            <input type="checkbox" id="toggle-lcd" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Sweep Hand</div>
+              <div class="text-xs text-zinc-500">Fine needle along the active edge</div>
+            </div>
+            <input type="checkbox" id="toggle-hand" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 2: 計時參數 -->
+      <div id="tab-mechanics" class="tab-panel hidden space-y-6">
+        <!-- Max Duration -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Dial Scale (Full Revolution)</label>
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <button data-max="15" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">15 min</button>
+            <button data-max="30" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">30 min</button>
+            <button data-max="45" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">45 min</button>
+            <button data-max="60" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">60 min</button>
+            <button data-max="90" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">90 min</button>
+            <button data-max="120" class="max-preset-btn py-2 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 transition-all">120 min</button>
+          </div>
+          <div class="flex items-center gap-2 bg-zinc-100/80 p-3 rounded-2xl">
+            <span class="text-xs font-medium text-zinc-600">Custom (1–360):</span>
+            <input type="number" id="input-max-minutes" min="1" max="360" class="w-20 px-2.5 py-1.5 rounded-xl bg-white border border-black/10 text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-zinc-900" />
+            <span class="text-xs text-zinc-500">min</span>
+          </div>
+        </div>
+
+        <!-- Direction -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Sweep Direction</label>
+          <div class="grid grid-cols-2 gap-2 bg-zinc-100 p-1 rounded-2xl">
+            <button data-dir="ccw" class="dir-btn py-2 rounded-xl text-xs font-semibold transition-all">CCW (Classic)</button>
+            <button data-dir="cw" class="dir-btn py-2 rounded-xl text-xs font-semibold transition-all">CW (Clock)</button>
+          </div>
+        </div>
+
+        <!-- Drag Snapping -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Dial Snapping</label>
+          <div class="grid grid-cols-3 gap-2 bg-zinc-100 p-1 rounded-2xl">
+            <button data-snap="0" class="snap-btn py-2 rounded-xl text-xs font-semibold transition-all">Free</button>
+            <button data-snap="1" class="snap-btn py-2 rounded-xl text-xs font-semibold transition-all">1 min</button>
+            <button data-snap="5" class="snap-btn py-2 rounded-xl text-xs font-semibold transition-all">5 min</button>
+          </div>
+        </div>
+
+        <!-- Motion Smoothness -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">Movement</label>
+          <div class="grid grid-cols-3 gap-2 bg-zinc-100 p-1 rounded-2xl">
+            <button data-motion="smooth" class="motion-btn py-2 rounded-xl text-xs font-semibold transition-all">Smooth (60fps)</button>
+            <button data-motion="mechanical" class="motion-btn py-2 rounded-xl text-xs font-semibold transition-all">Mechanical (5Hz)</button>
+            <button data-motion="quartz" class="motion-btn py-2 rounded-xl text-xs font-semibold transition-all">Quartz (1Hz)</button>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Guide -->
+        <div class="bg-zinc-100/70 p-4 rounded-2xl border border-black/5 space-y-2">
+          <div class="text-xs font-bold text-zinc-700">Shortcuts</div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-zinc-600">
+            <div><kbd class="px-1.5 py-0.5 bg-white rounded border text-[11px] font-mono">Space</kbd> Start / Pause</div>
+            <div><kbd class="px-1.5 py-0.5 bg-white rounded border text-[11px] font-mono">R</kbd> Reset</div>
+            <div><kbd class="px-1.5 py-0.5 bg-white rounded border text-[11px] font-mono">F</kbd> Zen Mode</div>
+            <div><kbd class="px-1.5 py-0.5 bg-white rounded border text-[11px] font-mono">S</kbd> Settings</div>
+            <div class="col-span-2"><kbd class="px-1.5 py-0.5 bg-white rounded border text-[11px] font-mono">Esc</kbd> Close / Dismiss</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 提醒特效 -->
+      <div id="tab-effects" class="tab-panel hidden space-y-5">
+        <div class="flex items-center justify-between bg-zinc-900 text-white p-4 rounded-2xl shadow-md">
+          <div>
+            <div class="text-sm font-bold">Silent Visual Alerts</div>
+            <div class="text-xs text-zinc-300">Combine effects freely</div>
+          </div>
+          <button id="btn-preview-effects" class="px-3.5 py-2 rounded-xl bg-white text-zinc-900 hover:bg-zinc-100 text-xs font-bold transition-all active:scale-95">
+            Preview
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Ambient Edge Glow</div>
+              <div class="text-xs text-zinc-500">Soft rhythmic glow around the screen</div>
+            </div>
+            <input type="checkbox" id="fx-edge-glow" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Particle Burst</div>
+              <div class="text-xs text-zinc-500">Luminous particles radiating from the bezel</div>
+            </div>
+            <input type="checkbox" id="fx-particles" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Concentric Ripples</div>
+              <div class="text-xs text-zinc-500">Expanding rings pulsing from the dial</div>
+            </div>
+            <input type="checkbox" id="fx-ripples" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Bezel Pulse</div>
+              <div class="text-xs text-zinc-500">High-contrast rhythmic case illumination</div>
+            </div>
+            <input type="checkbox" id="fx-bezel-pulse" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/70 cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Live Tab & Favicon</div>
+              <div class="text-xs text-zinc-500">Real-time pie icon with completion flash</div>
+            </div>
+            <input type="checkbox" id="fx-favicon" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 4: 進階 -->
+      <div id="tab-advanced" class="tab-panel hidden space-y-6">
+        <!-- Dynamic Urgency Color Morph -->
+        <div class="p-4 rounded-2xl bg-zinc-100/70 border border-black/5 space-y-3">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-sm font-semibold text-zinc-800">Urgency Shift</div>
+              <div class="text-xs text-zinc-500">Gradually shifts hue as time runs low</div>
+            </div>
+            <input type="checkbox" id="toggle-urgency" class="w-5 h-5 accent-zinc-900 rounded" />
+          </label>
+          <div class="grid grid-cols-2 gap-3 pt-1 text-xs">
+            <div class="bg-white p-2.5 rounded-xl border border-black/5">
+              <span class="text-zinc-500 block mb-1">Amber Warning (%)</span>
+              <input type="number" id="urgency-warn-pct" min="5" max="60" class="w-full font-bold text-amber-600 focus:outline-none" />
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-black/5">
+              <span class="text-zinc-500 block mb-1">Crimson Alert (%)</span>
+              <input type="number" id="urgency-crit-pct" min="1" max="30" class="w-full font-bold text-rose-600 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Overtime Mode -->
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-zinc-100/70 border border-black/5 cursor-pointer">
+          <div>
+            <div class="text-sm font-semibold text-zinc-800">Overtime Count-Up</div>
+            <div class="text-xs text-zinc-500">Tracks elapsed time (+MM:SS) in stripes</div>
+          </div>
+          <input type="checkbox" id="toggle-overtime" class="w-5 h-5 accent-zinc-900 rounded" />
+        </label>
+
+        <!-- Dial Milestones / Buffer Zones -->
+        <div class="p-4 rounded-2xl bg-zinc-100/70 border border-black/5 space-y-3">
+          <div>
+            <div class="text-sm font-semibold text-zinc-800">Dial Milestones</div>
+            <div class="text-xs text-zinc-500">Buffer markers before time expires</div>
+          </div>
+          <div class="flex gap-2">
+            <input type="number" id="milestone-min-input" placeholder="Min" min="1" max="300" class="w-20 px-2.5 py-1.5 rounded-xl bg-white border border-black/10 text-xs font-semibold focus:outline-none" />
+            <input type="color" id="milestone-color-input" value="#f59e0b" class="w-9 h-8 rounded-lg cursor-pointer border-0 bg-transparent" />
+            <button id="btn-add-milestone" class="flex-1 py-1.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-800 transition-all">Add</button>
+          </div>
+          <div id="milestone-list" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Reset All Settings -->
+        <div class="pt-2 border-t border-black/10">
+          <button id="btn-reset-settings" class="w-full py-2.5 rounded-2xl border border-rose-300 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-all">
+            Restore Defaults
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- Session History Drawer -->
+  <div id="history-backdrop" class="fixed inset-0 bg-black/25 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="history-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white/90 backdrop-blur-2xl shadow-2xl border-l border-black/10 z-[55] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-4 border-b border-black/10 flex items-center justify-between">
+      <div>
+        <h2 class="text-lg font-bold text-zinc-900">Today's Focus</h2>
+        <p class="text-xs text-zinc-500">Completed sessions are logged automatically</p>
+      </div>
+      <button id="btn-close-history" aria-label="Close history" class="p-2 rounded-xl hover:bg-zinc-200/70 text-zinc-600 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 border-b border-black/5 bg-zinc-50/70">
+      <div class="text-xs font-semibold text-zinc-500">Total Focus Today</div>
+      <div class="flex items-baseline gap-2 mt-1">
+        <span id="history-total-min" class="text-3xl font-bold font-mono text-zinc-900">0</span>
+        <span class="text-sm font-medium text-zinc-500">min</span>
+        <span id="history-count" class="ml-auto text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-200/80 text-zinc-700">0 sessions</span>
+      </div>
+    </div>
+
+    <div id="history-list" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-2.5">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-4 border-t border-black/10">
+      <button id="btn-clear-history" class="w-full py-2.5 rounded-2xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold transition-all">
+        Clear History
+      </button>
+    </div>
+  </aside>
+
+  <script>(()=>{const e=[{id:"studio-red",name:"Studio Crimson",wedge:"#e11d48",bezel:"#f4f4f5",dial:"#ffffff",tick:"#18181b",desk:"#e5e7eb"},{id:"braun-orange",name:"Braun Minimal",wedge:"#f97316",bezel:"#27272a",dial:"#18181b",tick:"#f4f4f5",desk:"#d4d4d8"},{id:"obsidian-gold",name:"Obsidian Gold",wedge:"#d97706",bezel:"#18181b",dial:"#09090b",tick:"#fef3c7",desk:"#111827"},{id:"nordic-cyan",name:"Nordic Cyan",wedge:"#06b6d4",bezel:"#334155",dial:"#f8fafc",tick:"#0f172a",desk:"#cbd5e1"},{id:"forest-brass",name:"Forest Brass",wedge:"#b45309",bezel:"#14532d",dial:"#fafaf9",tick:"#14532d",desk:"#d6d3d1"},{id:"morandi-sand",name:"Morandi Sand",wedge:"#c2705a",bezel:"#e7e5e4",dial:"#faf8f5",tick:"#44403c",desk:"#d6d3d1"}],t={themeId:"obsidian-gold",shape:"square",wedgeColor:"#d97706",bezelColor:"#18181b",dialColor:"#09090b",tickColor:"#fef3c7",deskColor:"#111827",glossyWedge:!0,tilt3D:!0,showLCD:!0,showLeadingHand:!0,maxMinutes:120,direction:"cw",snapMinutes:0,motionStyle:"quartz",fxEdgeGlow:!0,fxParticles:!0,fxRipples:!0,fxBezelPulse:!0,fxFavicon:!0,urgencyMorph:!1,urgencyWarnPct:25,urgencyCritPct:10,overtimeMode:!0,milestones:[]},n="visual_clock_settings_v1",i="visual_clock_history_v1";let s=function(){try{const e=localStorage.getItem(n);if(e)return{...t,...JSON.parse(e)}}catch(e){console.warn("Settings load failed:",e)}return{...t}}(),o=function(){try{const e=localStorage.getItem(i);if(e)return JSON.parse(e)}catch(e){console.warn("History load failed:",e)}return[]}();const a={totalSetMs:276e4,remainingMs:276e4,overtimeMs:0,isRunning:!1,isOvertime:!1,isAlerting:!1,endTimestamp:0,isDragging:!1,dragRawDeg:0,lastPointerAngle:0,lastRenderTick:0,lastFaviconUpdate:0,titleFlashToggle:!1,titleFlashInterval:null},l={chassis:document.getElementById("clock-chassis"),dialWell:document.getElementById("clock-dial-well"),svg:document.getElementById("clock-svg"),svgMarks:document.getElementById("svg-dial-marks"),svgMilestones:document.getElementById("svg-milestones"),svgWedgeBase:document.getElementById("svg-wedge-base"),svgWedgeGloss:document.getElementById("svg-wedge-gloss"),svgOvertimeWedge:document.getElementById("svg-overtime-wedge"),svgLeadingHand:document.getElementById("svg-leading-hand"),leadingHandLine:document.getElementById("leading-hand-line"),lcdWindow:document.getElementById("lcd-window"),lcdTime:document.getElementById("lcd-time"),lcdFinish:document.getElementById("lcd-finish"),centerKnob:document.getElementById("center-knob"),glassLens:document.getElementById("glass-lens"),dragTooltip:document.getElementById("drag-tooltip"),modeHint:document.getElementById("mode-hint"),alertBanner:document.getElementById("alert-banner"),effectEdgeGlow:document.getElementById("effect-edge-glow"),rippleContainer:document.getElementById("ripple-container"),particleCanvas:document.getElementById("particle-canvas"),favicon:document.getElementById("dynamic-favicon"),btnPlayPause:document.getElementById("btn-play-pause"),iconPlay:document.getElementById("icon-play"),iconPause:document.getElementById("icon-pause"),playPauseLabel:document.getElementById("play-pause-label"),btnReset:document.getElementById("btn-reset"),btnAdd5:document.getElementById("btn-add-5"),btnZen:document.getElementById("btn-zen"),btnExitZen:document.getElementById("btn-exit-zen"),quickMaxSelect:document.getElementById("quick-max-select"),btnSettings:document.getElementById("btn-settings"),btnCloseSettings:document.getElementById("btn-close-settings"),settingsBackdrop:document.getElementById("settings-backdrop"),settingsDrawer:document.getElementById("settings-drawer"),btnHistory:document.getElementById("btn-history"),btnCloseHistory:document.getElementById("btn-close-history"),historyBackdrop:document.getElementById("history-backdrop"),historyDrawer:document.getElementById("history-drawer"),historyList:document.getElementById("history-list"),historyTotalMin:document.getElementById("history-total-min"),historyCount:document.getElementById("history-count"),btnClearHistory:document.getElementById("btn-clear-history"),themeGrid:document.getElementById("theme-grid"),colorWedge:document.getElementById("color-wedge"),colorBezel:document.getElementById("color-bezel"),colorDial:document.getElementById("color-dial"),colorTick:document.getElementById("color-tick"),colorDesk:document.getElementById("color-desk"),toggleGloss:document.getElementById("toggle-gloss"),toggleTilt:document.getElementById("toggle-tilt"),toggleLCD:document.getElementById("toggle-lcd"),toggleHand:document.getElementById("toggle-hand"),inputMaxMinutes:document.getElementById("input-max-minutes"),fxEdgeGlow:document.getElementById("fx-edge-glow"),fxParticles:document.getElementById("fx-particles"),fxRipples:document.getElementById("fx-ripples"),fxBezelPulse:document.getElementById("fx-bezel-pulse"),fxFavicon:document.getElementById("fx-favicon"),btnPreviewEffects:document.getElementById("btn-preview-effects"),toggleUrgency:document.getElementById("toggle-urgency"),urgencyWarnPct:document.getElementById("urgency-warn-pct"),urgencyCritPct:document.getElementById("urgency-crit-pct"),toggleOvertime:document.getElementById("toggle-overtime"),milestoneMinInput:document.getElementById("milestone-min-input"),milestoneColorInput:document.getElementById("milestone-color-input"),btnAddMilestone:document.getElementById("btn-add-milestone"),milestoneList:document.getElementById("milestone-list"),btnResetSettings:document.getElementById("btn-reset-settings"),toastContainer:document.getElementById("toast-container")};function r(){try{localStorage.setItem(n,JSON.stringify(s))}catch(e){console.warn("Settings save failed:",e)}}function d(){try{localStorage.setItem(i,JSON.stringify(o))}catch(e){console.warn("History save failed:",e)}}function c(e){const t=document.createElement("div");t.className="px-4 py-2 rounded-2xl bg-zinc-900/90 text-white text-xs font-medium shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2",t.textContent=e,l.toastContainer.appendChild(t),requestAnimationFrame(()=>{t.classList.remove("opacity-0","translate-y-2")}),setTimeout(()=>{t.classList.add("opacity-0","-translate-y-2"),setTimeout(()=>t.remove(),300)},2200)}function g(e){const t=e.replace("#",""),n=parseInt(3===t.length?t.split("").map(e=>e+e).join(""):t,16);return{r:n>>16&255,g:n>>8&255,b:255&n}}function m(e,t,n){const i=g(e),s=g(t);return`rgb(${Math.round(i.r+(s.r-i.r)*n)}, ${Math.round(i.g+(s.g-i.g)*n)}, ${Math.round(i.b+(s.b-i.b)*n)})`}function u(e,t,n,i){const s=(i-90)*Math.PI/180;return{x:e+n*Math.cos(s),y:t+n*Math.sin(s)}}function h(e,t,n,i,s){if(s<=.01)return"";if(s>=359.95)return`M ${e} ${t-n} A ${n} ${n} 0 1 1 ${e-.01} ${t-n} Z`;const o=u(e,t,n,i),a=u(e,t,n,i+s),l=s>180?1:0;return`M ${e} ${t} L ${o.x.toFixed(2)} ${o.y.toFixed(2)} A ${n} ${n} 0 ${l} 1 ${a.x.toFixed(2)} ${a.y.toFixed(2)} Z`}function y(e){return(e%360+360)%360}function f(e,t=!1){const n=Math.ceil(Math.max(0,e)/1e3),i=Math.floor(n/3600),s=Math.floor(n%3600/60),o=n%60,a=t?"+":"";return i>0?`${a}${String(i).padStart(2,"0")}:${String(s).padStart(2,"0")}:${String(o).padStart(2,"0")}`:`${a}${String(s).padStart(2,"0")}:${String(o).padStart(2,"0")}`}function p(e=new Date){const t=60*s.maxMinutes*1e3,n=Math.max(0,Math.min(t,a.remainingMs)),i=n/t*360;let o=0,r=0;"ccw"===s.direction?(o=0,r=y(i)):(o=y(-i),r=o);const d=function(){if(!s.urgencyMorph||a.totalSetMs<=0)return s.wedgeColor;const e=a.remainingMs/a.totalSetMs*100,t=s.urgencyWarnPct,n=s.urgencyCritPct,i="#f59e0b",o="#ef4444";if(e<=n)return o;if(e<t){const s=1-(e-n)/Math.max(1,t-n);return m(i,o,Math.min(1,Math.max(0,s)))}if(e<t+10){const n=1-(e-t)/10;return m(s.wedgeColor,i,Math.min(1,Math.max(0,n)))}return s.wedgeColor}(),c=h(200,200,130,o,i);if(l.svgWedgeBase.setAttribute("d",c),l.svgWedgeBase.setAttribute("fill",d),l.svgWedgeGloss.setAttribute("d",s.glossyWedge?c:""),a.isOvertime&&s.overtimeMode){const e=h(200,200,130,0,Math.min(359.9,a.overtimeMs/t*360));l.svgOvertimeWedge.setAttribute("d",e),l.svgOvertimeWedge.setAttribute("opacity","1")}else l.svgOvertimeWedge.setAttribute("opacity","0");if(function(e){if(l.svgMilestones.replaceChildren(),!s.milestones||0===s.milestones.length)return;const t="http://www.w3.org/2000/svg",n=s.maxMinutes;s.milestones.forEach(i=>{if(i.minutes<=0||i.minutes>=n)return;const o=i.minutes/n*360,a="ccw"===s.direction?y(e+o):y(e-o),r=u(200,200,184,a),d=u(200,200,160,a),c=document.createElementNS(t,"line");c.setAttribute("x1",r.x.toFixed(2)),c.setAttribute("y1",r.y.toFixed(2)),c.setAttribute("x2",d.x.toFixed(2)),c.setAttribute("y2",d.y.toFixed(2)),c.setAttribute("stroke",i.color),c.setAttribute("stroke-width","4.5"),c.setAttribute("stroke-linecap","round"),l.svgMilestones.appendChild(c);const g=document.createElementNS(t,"circle");g.setAttribute("cx",r.x.toFixed(2)),g.setAttribute("cy",r.y.toFixed(2)),g.setAttribute("r","4.5"),g.setAttribute("fill",i.color),l.svgMilestones.appendChild(g)})}(0),s.showLeadingHand&&i>.1){l.svgLeadingHand.style.display="";const e=u(200,200,162,r);l.leadingHandLine.setAttribute("x2",e.x.toFixed(2)),l.leadingHandLine.setAttribute("y2",e.y.toFixed(2)),l.leadingHandLine.setAttribute("stroke",s.tickColor)}else l.svgLeadingHand.style.display="none";if(l.centerKnob.style.transform=`rotate(${r}deg)`,l.lcdWindow.style.opacity=s.showLCD?"1":"0",a.isOvertime)l.lcdTime.textContent=f(a.overtimeMs,!0),l.lcdTime.style.color="#fca5a5",l.lcdFinish.textContent="Overtime";else if(l.lcdTime.textContent=f(n,!1),l.lcdTime.style.color="#f8fafc",n>0){const t=new Date(e.getTime()+n),i=String(t.getHours()).padStart(2,"0"),s=String(t.getMinutes()).padStart(2,"0");l.lcdFinish.textContent=`Ends ${i}:${s}`}else l.lcdFinish.textContent="Done";const g=Date.now();g-a.lastFaviconUpdate>1e3&&(a.lastFaviconUpdate=g,function(e,t){if(!s.fxFavicon)return;if(b.clearRect(0,0,64,64),b.beginPath(),b.arc(32,32,29,0,2*Math.PI),b.fillStyle=s.dialColor,b.fill(),b.lineWidth=4,b.strokeStyle=s.tickColor,b.stroke(),e>.5){b.beginPath(),b.moveTo(32,32);const n=-Math.PI/2,i=n+e*Math.PI/180;b.arc(32,32,25,n,i),b.closePath(),b.fillStyle=t,b.fill()}b.beginPath(),b.arc(32,32,5,0,2*Math.PI),b.fillStyle="#18181b",b.fill(),l.favicon.href=v.toDataURL("image/png")}(i,d),a.isAlerting||(document.title=a.isRunning?`${f(n)} · TIMER`:"TIMER"))}const v=document.createElement("canvas");v.width=64,v.height=64;const b=v.getContext("2d");function x(e,t){const n=l.dialWell.getBoundingClientRect(),i=e-(n.left+n.width/2),s=t-(n.top+n.height/2),o=Math.hypot(i,s)/(n.width/2);let a=180*Math.atan2(s,i)/Math.PI+90;return a=y(a),{angle:a,dist:o}}function M(e){return s.snapMinutes>0?Math.round(e/s.snapMinutes)*s.snapMinutes:e}function E(e){if(a.isAlerting)return void H();const t=e.touches?e.touches[0].clientX:e.clientX,n=e.touches?e.touches[0].clientY:e.clientY,{angle:i}=x(t,n);a.isDragging=!0,a.isOvertime=!1,a.overtimeMs=0,a.lastPointerAngle=i;const o="ccw"===s.direction?y(i):y(-i);a.dragRawDeg=o;let r=M(o/360*s.maxMinutes);r=Math.max(0,Math.min(s.maxMinutes,r)),B(60*r*1e3),L(t,n),l.dragTooltip.classList.remove("opacity-0"),p()}function w(e){if(!a.isDragging)return;e.preventDefault();const t=e.touches?e.touches[0].clientX:e.clientX,n=e.touches?e.touches[0].clientY:e.clientY,{angle:i}=x(t,n),o=(l=a.lastPointerAngle,(i-l+540)%360-180);var l;a.lastPointerAngle=i;const r="ccw"===s.direction?1:-1;a.dragRawDeg=Math.max(0,Math.min(360,a.dragRawDeg+o*r));B(60*M(a.dragRawDeg/360*s.maxMinutes)*1e3),L(t,n),p()}function k(){a.isDragging&&(a.isDragging=!1,l.dragTooltip.classList.add("opacity-0"),a.isRunning&&(a.endTimestamp=Date.now()+a.remainingMs))}function L(e,t){l.dragTooltip.style.left=`${e}px`,l.dragTooltip.style.top=`${t}px`,l.dragTooltip.textContent=f(a.remainingMs)}function B(e){const t=60*s.maxMinutes*1e3,n=Math.max(0,Math.min(t,e));a.remainingMs=n,a.totalSetMs=n,a.isRunning&&(a.endTimestamp=Date.now()+n)}function I(){if(!a.isAlerting||(H(),a.isOvertime))if(a.isRunning)a.isRunning=!1,S();else{if(a.remainingMs<=0&&!a.isOvertime)return void c("Drag the dial to set a duration first");a.isRunning=!0,a.endTimestamp=Date.now()+a.remainingMs,S()}}function C(){H(),a.isRunning=!1,a.isOvertime=!1,a.overtimeMs=0,a.remainingMs=a.totalSetMs>0?a.totalSetMs:60*Math.min(46,s.maxMinutes)*1e3,S(),p()}function S(){a.isRunning?(l.iconPlay.classList.add("hidden"),l.iconPause.classList.remove("hidden"),l.playPauseLabel.textContent="PAUSE"):(l.iconPlay.classList.remove("hidden"),l.iconPause.classList.add("hidden"),l.playPauseLabel.textContent="START")}function A(e){const t=Date.now();if(a.isRunning&&!a.isDragging)if(a.isOvertime)a.overtimeMs=t-a.endTimestamp;else{const e=a.endTimestamp-t;e<=0?(a.remainingMs=0,function(){a.totalSetMs>=6e4&&function(e){const t=new Date;o.unshift({id:Date.now(),dateKey:t.toDateString(),timeStr:`${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`,minutes:e}),o.length>50&&o.pop();d(),W()}(Math.round(a.totalSetMs/6e4));R(),s.overtimeMode?(a.isOvertime=!0,a.endTimestamp=Date.now(),a.overtimeMs=0):(a.isRunning=!1,S())}()):a.remainingMs=e}const n="quartz"===s.motionStyle?1e3:"mechanical"===s.motionStyle?200:16;(a.isDragging||e-a.lastRenderTick>=n)&&(a.lastRenderTick=e,p(new Date(t))),requestAnimationFrame(A)}const P=l.particleCanvas.getContext("2d");let D=[],T=null;function $(){l.particleCanvas.width=window.innerWidth,l.particleCanvas.height=window.innerHeight}function z(){const e=l.chassis.getBoundingClientRect(),t=e.left+e.width/2,n=e.top+e.height/2,i=.48*e.width,o=[s.wedgeColor,"#fbbf24","#38bdf8","#ffffff","#f43f5e"];for(let e=0;e<85;e++){const e=Math.random()*Math.PI*2,s=2.2+6.5*Math.random();D.push({x:t+Math.cos(e)*i*(.8+.25*Math.random()),y:n+Math.sin(e)*i*(.8+.25*Math.random()),vx:Math.cos(e)*s,vy:Math.sin(e)*s-1.2,size:2.5+4.5*Math.random(),color:o[Math.floor(Math.random()*o.length)],alpha:1,decay:.01+.015*Math.random()})}T||F()}function F(){P.clearRect(0,0,l.particleCanvas.width,l.particleCanvas.height);for(let e=D.length-1;e>=0;e--){const t=D[e];t.x+=t.vx,t.y+=t.vy,t.vy+=.06,t.vx*=.985,t.alpha-=t.decay,t.alpha<=0?D.splice(e,1):(P.globalAlpha=t.alpha,P.fillStyle=t.color,P.beginPath(),P.arc(t.x,t.y,t.size,0,2*Math.PI),P.fill())}P.globalAlpha=1,T=D.length>0?requestAnimationFrame(F):null}function R(e=!1){a.isAlerting=!0,l.alertBanner.classList.remove("hidden"),s.fxEdgeGlow&&l.effectEdgeGlow.classList.add("active"),s.fxRipples&&l.rippleContainer.classList.add("ripples-active"),s.fxBezelPulse&&l.chassis.classList.add("bezel-pulse-active"),s.fxParticles&&(z(),setTimeout(()=>{a.isAlerting&&z()},650)),s.fxFavicon&&(clearInterval(a.titleFlashInterval),a.titleFlashInterval=setInterval(()=>{a.titleFlashToggle=!a.titleFlashToggle,document.title=a.titleFlashToggle?"⏰ Time's Up · TIMER":"✨ Complete · TIMER"},800)),e&&setTimeout(()=>{a.isAlerting&&!a.isRunning&&H()},4200)}function H(){a.isAlerting=!1,l.alertBanner.classList.add("hidden"),l.effectEdgeGlow.classList.remove("active"),l.rippleContainer.classList.remove("ripples-active"),l.chassis.classList.remove("bezel-pulse-active"),clearInterval(a.titleFlashInterval),document.title="TIMER"};function W(){const e=(new Date).toDateString(),t=o.filter(item=>item.dateKey===e),n=t.reduce((sum,item)=>sum+item.minutes,0);if(l.historyTotalMin.textContent=String(n),l.historyCount.textContent=`${t.length} ${1===t.length?"session":"sessions"}`,0===t.length){const empty=document.createElement("div");empty.className="text-center py-12 text-xs text-zinc-400";empty.textContent="No completed sessions today";l.historyList.replaceChildren(empty);return}const frag=document.createDocumentFragment();t.forEach(item=>{const row=document.createElement("div");row.className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-100/80 border border-black/5";const left=document.createElement("div");left.className="flex items-center gap-3";const dot=document.createElement("div");dot.className="w-2.5 h-2.5 rounded-full";dot.style.background=s.wedgeColor;const info=document.createElement("div");const title=document.createElement("div");title.className="text-sm font-bold text-zinc-800";title.textContent=`${item.minutes} min focus`;const sub=document.createElement("div");sub.className="text-xs text-zinc-500";sub.textContent=`Finished at ${item.timeStr}`;info.append(title,sub);left.append(dot,info);const check=document.createElement("span");check.className="text-xs font-mono font-semibold text-zinc-500";check.textContent="✓";row.append(left,check);frag.appendChild(row)});l.historyList.replaceChildren(frag)}
+function q(){const e=document.documentElement;e.style.setProperty("--wedge-color",s.wedgeColor),e.style.setProperty("--bezel-color",s.bezelColor),e.style.setProperty("--dial-color",s.dialColor),e.style.setProperty("--tick-color",s.tickColor),e.style.setProperty("--desk-color",s.deskColor);const t=g(s.wedgeColor);e.style.setProperty("--accent-glow",`rgba(${t.r}, ${t.g}, ${t.b}, 0.55)`),l.chassis.classList.toggle("chassis-square","square"===s.shape),l.chassis.classList.toggle("chassis-round","round"===s.shape),l.modeHint.textContent="Drag dial to set time",l.colorWedge.value=s.wedgeColor,l.colorBezel.value=s.bezelColor,l.colorDial.value=s.dialColor,l.colorTick.value=s.tickColor,l.colorDesk.value=s.deskColor,l.toggleGloss.checked=s.glossyWedge,l.toggleTilt.checked=s.tilt3D,l.toggleLCD.checked=s.showLCD,l.toggleHand.checked=s.showLeadingHand,l.inputMaxMinutes.value=s.maxMinutes,l.quickMaxSelect.value=[15,30,45,60,90,120].includes(s.maxMinutes)?String(s.maxMinutes):"60",l.fxEdgeGlow.checked=s.fxEdgeGlow,l.fxParticles.checked=s.fxParticles,l.fxRipples.checked=s.fxRipples,l.fxBezelPulse.checked=s.fxBezelPulse,l.fxFavicon.checked=s.fxFavicon,l.toggleUrgency.checked=s.urgencyMorph,l.urgencyWarnPct.value=s.urgencyWarnPct,l.urgencyCritPct.value=s.urgencyCritPct,l.toggleOvertime.checked=s.overtimeMode;const n=(e,t,n)=>{document.querySelectorAll(e).forEach(i=>{const s=String(i.dataset[t])===String(n);i.className=`${e.replace(".","")} py-2 rounded-xl text-xs font-semibold ${s?"bg-zinc-900 text-white shadow-sm":"text-zinc-600 hover:bg-zinc-200/70"}`})};n(".shape-btn","shape",s.shape),n(".dir-btn","dir",s.direction),n(".snap-btn","snap",s.snapMinutes),n(".motion-btn","motion",s.motionStyle),function(){const e=s.maxMinutes;l.svgMarks.replaceChildren();;let t=5,n=5;e<=12?(t=1,n=4):e<=20?(t=2,n=2):e<=30||e<=60?(t=5,n=5):e<=90||e<=120?(t=10,n=5):e<=180?(t=15,n=3):e<=240?(t=20,n=4):(t=30,n=6);const i=Math.floor(e/t),o=t/n,a=Math.round(e/o),r=document.createDocumentFragment(),d="http://www.w3.org/2000/svg",c=document.createElementNS(d,"circle");c.setAttribute("cx","200"),c.setAttribute("cy","200"),c.setAttribute("r","184"),c.setAttribute("fill","none"),c.setAttribute("stroke","var(--tick-color)"),c.setAttribute("stroke-width","0.8"),c.setAttribute("opacity","0.18"),r.appendChild(c);const g=t=>{const n=t/e*360;return"cw"===s.direction?y(-n):n};for(let n=0;n<a;n++){const i=n*o;if(i>=e-.001)break;const s=g(i),a=Math.abs(i%t)<.001||Math.abs(i%t-t)<.001,l=a?166:174,c=u(200,200,182,s),m=u(200,200,l,s),h=document.createElementNS(d,"line");h.setAttribute("x1",c.x.toFixed(2)),h.setAttribute("y1",c.y.toFixed(2)),h.setAttribute("x2",m.x.toFixed(2)),h.setAttribute("y2",m.y.toFixed(2)),h.setAttribute("stroke","var(--tick-color)"),h.setAttribute("stroke-width",a?"2.6":"1.2"),h.setAttribute("stroke-linecap","round"),h.setAttribute("opacity",a?"0.9":"0.42"),r.appendChild(h)}for(let e=0;e<i;e++){const n=e*t,s=u(200,200,145,g(n)),o=document.createElementNS(d,"text");o.setAttribute("x",s.x.toFixed(2)),o.setAttribute("y",s.y.toFixed(2)),o.setAttribute("text-anchor","middle"),o.setAttribute("dominant-baseline","central"),o.setAttribute("fill","var(--tick-color)"),o.setAttribute("font-family","Inter, sans-serif"),o.setAttribute("font-weight",0===n?"700":"600"),o.setAttribute("font-size",i>12?"13":"16"),o.setAttribute("opacity",0===n?"1":"0.88"),o.textContent=String(n),r.appendChild(o)}l.svgMarks.appendChild(r)}(),(()=>{if(!s.milestones.length){const empty=document.createElement("div");empty.className="text-xs text-zinc-400 py-1";empty.textContent="No milestones set";l.milestoneList.replaceChildren(empty);return;}const frag=document.createDocumentFragment();s.milestones.forEach((ms,idx)=>{const row=document.createElement("div");row.className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white border border-black/5 text-xs";const left=document.createElement("div");left.className="flex items-center gap-2";const dot=document.createElement("span");dot.className="w-3 h-3 rounded-full";dot.style.background=ms.color;const label=document.createElement("span");label.className="font-semibold text-zinc-700";label.textContent=`${ms.minutes} min remaining`;left.append(dot,label);const delBtn=document.createElement("button");delBtn.className="text-zinc-400 hover:text-rose-600 font-bold px-1";delBtn.textContent="✕";delBtn.addEventListener("click",()=>{s.milestones.splice(idx,1);r();q();});row.append(left,delBtn);frag.appendChild(row);});l.milestoneList.replaceChildren(frag);})()
+,p()}function N(e,t){t.classList.remove("hidden"),requestAnimationFrame(()=>{t.classList.remove("opacity-0"),e.classList.remove("translate-x-full")})}function O(e,t){t.classList.add("opacity-0"),e.classList.add("translate-x-full"),setTimeout(()=>t.classList.add("hidden"),300)}function G(e){const t="boolean"==typeof e?e:!document.body.classList.contains("zen-mode");document.body.classList.toggle("zen-mode",t),l.btnExitZen.classList.toggle("hidden",!t),t&&c("Zen Mode active — press F or Esc to exit")}function U(e){document.querySelectorAll(".settings-tab").forEach(t=>{const n=t.dataset.tab===e;t.className="settings-tab flex-1 whitespace-nowrap px-3 py-2 rounded-xl text-xs font-semibold "+(n?"bg-zinc-900 text-white shadow-sm":"text-zinc-600 hover:bg-zinc-100")}),document.querySelectorAll(".tab-panel").forEach(t=>{t.classList.toggle("hidden",t.id!==`tab-${e}`)})}window.addEventListener("load",function(){$(),(()=>{const themeFrag=document.createDocumentFragment();e.forEach(theme=>{const btn=document.createElement("button");btn.className="theme-card flex items-center gap-2.5 p-2.5 rounded-2xl border border-black/10 bg-white hover:border-zinc-900 transition-all text-left";const preview=document.createElement("div");preview.className="w-8 h-8 rounded-xl shrink-0 relative overflow-hidden border border-black/10";preview.style.background=theme.bezel;const dial=document.createElement("div");dial.className="absolute inset-1 rounded-full";dial.style.background=theme.dial;const wedge=document.createElement("div");wedge.className="w-1/2 h-1/2 rounded-tl-full";wedge.style.background=theme.wedge;dial.appendChild(wedge);preview.appendChild(dial);const nameSpan=document.createElement("span");nameSpan.className="text-xs font-semibold text-zinc-800 leading-tight";nameSpan.textContent=theme.name;btn.append(preview,nameSpan);btn.addEventListener("click",()=>{s.themeId=theme.id;s.wedgeColor=theme.wedge;s.bezelColor=theme.bezel;s.dialColor=theme.dial;s.tickColor=theme.tick;s.deskColor=theme.desk;r();q();c(`Theme applied: ${theme.name}`);});themeFrag.appendChild(btn);});l.themeGrid.replaceChildren(themeFrag);})()
+,U("appearance"),q(),W(),function(){l.dialWell.addEventListener("mousedown",E),window.addEventListener("mousemove",w),window.addEventListener("mouseup",k),l.dialWell.addEventListener("touchstart",E,{passive:!1}),window.addEventListener("touchmove",w,{passive:!1}),window.addEventListener("touchend",k),l.alertBanner.addEventListener("click",H),l.btnPlayPause.addEventListener("click",I),l.btnReset.addEventListener("click",C),l.btnAdd5.addEventListener("click",()=>{H(),a.isOvertime=!1,B(a.remainingMs+3e5),p()}),l.btnZen.addEventListener("click",()=>G(!0)),l.btnExitZen.addEventListener("click",()=>G(!1)),l.quickMaxSelect.addEventListener("change",e=>{s.maxMinutes=Number(e.target.value),a.remainingMs=Math.min(a.remainingMs,60*s.maxMinutes*1e3),r(),q()}),l.btnSettings.addEventListener("click",()=>N(l.settingsDrawer,l.settingsBackdrop)),l.btnCloseSettings.addEventListener("click",()=>O(l.settingsDrawer,l.settingsBackdrop)),l.settingsBackdrop.addEventListener("click",()=>O(l.settingsDrawer,l.settingsBackdrop)),l.btnHistory.addEventListener("click",()=>{W(),N(l.historyDrawer,l.historyBackdrop)}),l.btnCloseHistory.addEventListener("click",()=>O(l.historyDrawer,l.historyBackdrop)),l.historyBackdrop.addEventListener("click",()=>O(l.historyDrawer,l.historyBackdrop)),l.btnClearHistory.addEventListener("click",()=>{o=[],d(),W(),c("Session history cleared")}),document.querySelectorAll(".settings-tab").forEach(e=>{e.addEventListener("click",()=>U(e.dataset.tab))});const e=(e,t)=>{e.addEventListener("input",e=>{s[t]=e.target.value,r(),q()})};e(l.colorWedge,"wedgeColor"),e(l.colorBezel,"bezelColor"),e(l.colorDial,"dialColor"),e(l.colorTick,"tickColor"),e(l.colorDesk,"deskColor");const n=(e,t)=>{e.addEventListener("change",e=>{s[t]=e.target.checked,r(),q()})};n(l.toggleGloss,"glossyWedge"),n(l.toggleTilt,"tilt3D"),n(l.toggleLCD,"showLCD"),n(l.toggleHand,"showLeadingHand"),n(l.fxEdgeGlow,"fxEdgeGlow"),n(l.fxParticles,"fxParticles"),n(l.fxRipples,"fxRipples"),n(l.fxBezelPulse,"fxBezelPulse"),n(l.fxFavicon,"fxFavicon"),n(l.toggleUrgency,"urgencyMorph"),n(l.toggleOvertime,"overtimeMode"),document.querySelectorAll(".shape-btn").forEach(e=>e.addEventListener("click",()=>{s.shape=e.dataset.shape,r(),q()})),document.querySelectorAll(".dir-btn").forEach(e=>e.addEventListener("click",()=>{s.direction=e.dataset.dir,r(),q()})),document.querySelectorAll(".snap-btn").forEach(e=>e.addEventListener("click",()=>{s.snapMinutes=Number(e.dataset.snap),r(),q()})),document.querySelectorAll(".motion-btn").forEach(e=>e.addEventListener("click",()=>{s.motionStyle=e.dataset.motion,r(),q()})),document.querySelectorAll(".max-preset-btn").forEach(e=>e.addEventListener("click",()=>{s.maxMinutes=Number(e.dataset.max),a.remainingMs=Math.min(a.remainingMs,60*s.maxMinutes*1e3),r(),q()})),l.inputMaxMinutes.addEventListener("change",e=>{let t=Math.max(1,Math.min(360,Number(e.target.value)||60));s.maxMinutes=t,a.remainingMs=Math.min(a.remainingMs,60*t*1e3),r(),q()}),l.urgencyWarnPct.addEventListener("change",e=>{s.urgencyWarnPct=Math.max(5,Math.min(60,Number(e.target.value)||25)),r(),q()}),l.urgencyCritPct.addEventListener("change",e=>{s.urgencyCritPct=Math.max(1,Math.min(30,Number(e.target.value)||10)),r(),q()}),l.btnPreviewEffects.addEventListener("click",()=>{O(l.settingsDrawer,l.settingsBackdrop),setTimeout(()=>R(!0),250)}),l.btnAddMilestone.addEventListener("click",()=>{const e=Number(l.milestoneMinInput.value);!e||e<=0||e>=s.maxMinutes?c(`Enter a value between 1 and ${s.maxMinutes-1} min`):(s.milestones.push({minutes:e,color:l.milestoneColorInput.value}),l.milestoneMinInput.value="",r(),q())}),l.btnResetSettings.addEventListener("click",()=>{s={...t,milestones:t.milestones.map(e=>({...e}))},r(),q(),c("Defaults restored")}),window.addEventListener("keydown",e=>{["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)||("Space"===e.code?(e.preventDefault(),I()):"r"===e.key.toLowerCase()?C():"f"===e.key.toLowerCase()?G():"s"===e.key.toLowerCase()?l.settingsDrawer.classList.contains("translate-x-full")?N(l.settingsDrawer,l.settingsBackdrop):O(l.settingsDrawer,l.settingsBackdrop):"Escape"===e.key&&(a.isAlerting&&H(),document.body.classList.contains("zen-mode")&&G(!1),O(l.settingsDrawer,l.settingsBackdrop),O(l.historyDrawer,l.historyBackdrop)))}),window.addEventListener("resize",$)}(),window.addEventListener("mousemove",e=>{if(!s.tilt3D||a.isDragging)return document.documentElement.style.setProperty("--tilt-x","0deg"),void document.documentElement.style.setProperty("--tilt-y","0deg");const t=e.clientX/window.innerWidth*2-1,n=e.clientY/window.innerHeight*2-1;document.documentElement.style.setProperty("--tilt-x",`${(7.5*-n).toFixed(2)}deg`),document.documentElement.style.setProperty("--tilt-y",`${(7.5*t).toFixed(2)}deg`),document.documentElement.style.setProperty("--glare-x",`${(50-28*t).toFixed(1)}%`),document.documentElement.style.setProperty("--glare-y",`${(40-28*n).toFixed(1)}%`)}),requestAnimationFrame(A)})})();</script>
+</body>
+</html>

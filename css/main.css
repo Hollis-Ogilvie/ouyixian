@@ -1,0 +1,375 @@
+/* ============ 本地自託管字型 ============ */
+@font-face {
+  font-family: "Noto Serif TC";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/noto-serif-tc-900-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/syne-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/syne-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/unifrakturmaguntia-latin-400-normal.woff2") format("woff2");
+}
+
+/* ============ 顏色與字型 ============ */
+:root {
+  --black: #000;
+  --aub: #1a0633;
+  --uv: #7a22ff;
+  --violet: #b06bff;
+  --bone: #efe3ff;
+  --mag: #ff2bd6;
+  --f-ming: "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif CJK TC", "Source Han Serif TC", serif;
+  --f-goth: "UnifrakturMaguntia", "Old English Text MT", "Luminari", fantasy;
+  --f-syne: "Syne", "Avenir Next", "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--black); scrollbar-color: var(--uv) var(--black); }
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--bone);
+  font: 500 15px/1.5 var(--f-syne);
+  -webkit-font-smoothing: antialiased;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 1v8M12 15v8M1 12h8M15 12h8' stroke='%23ff2bd6' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23efe3ff'/%3E%3C/svg%3E") 12 12, crosshair;
+}
+::selection { background: var(--mag); color: var(--black); }
+[hidden] { display: none !important; }
+.svg-defs { position: absolute; width: 0; height: 0; }
+
+/* ============ 背景層 ============ */
+#void { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
+.blob {
+  position: fixed; z-index: 0; pointer-events: none; border-radius: 50%;
+  width: 80vmax; height: 80vmax; left: -30vmax; top: -35vmax;
+  background: radial-gradient(closest-side, rgba(122, 34, 255, .42), rgba(122, 34, 255, 0));
+  animation: blobA 27s ease-in-out infinite alternate;
+}
+.blob.b2 {
+  left: auto; right: -40vmax; top: 20vh; width: 90vmax; height: 90vmax;
+  background: radial-gradient(closest-side, rgba(255, 43, 214, .2), rgba(255, 43, 214, 0));
+  animation: blobB 33s ease-in-out infinite alternate;
+}
+.blob.b3 {
+  left: 10vw; top: auto; bottom: -50vmax;
+  background: radial-gradient(closest-side, rgba(64, 12, 150, .55), rgba(64, 12, 150, 0));
+  animation: blobA 41s ease-in-out infinite alternate-reverse;
+}
+@keyframes blobA { to { transform: translate(28vw, 22vh) scale(1.25); } }
+@keyframes blobB { to { transform: translate(-34vw, -18vh) scale(.8); } }
+#whispers { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 1; overflow: hidden; pointer-events: none; }
+
+/* ============ 內容外框 ============ */
+#mess { position: relative; z-index: 2; }
+#mess.tw { animation: tw .2s steps(1) 1; }
+@keyframes tw {
+  0% { transform: translate(10px, -2px) skewX(-2deg); }
+  25% { transform: translate(-14px, 3px) skewX(3deg); }
+  50% { transform: translate(6px, 0); }
+  75% { transform: translate(-3px, -1px) skewX(-1deg); }
+  100% { transform: none; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slice {
+  0% { clip-path: inset(0 0 100% 0); }
+  8% { clip-path: inset(12% 0 70% 0); }
+  11% { clip-path: inset(0 0 100% 0); }
+  31% { clip-path: inset(55% 0 22% 0); }
+  35% { clip-path: inset(0 0 100% 0); }
+  52% { clip-path: inset(78% 0 4% 0); }
+  54% { clip-path: inset(30% 0 52% 0); }
+  57% { clip-path: inset(0 0 100% 0); }
+  80% { clip-path: inset(2% 0 88% 0); }
+  83% { clip-path: inset(0 0 100% 0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+/* ============ 開場：名字與眼睛 ============ */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 8vh 0 13vh; }
+.name { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+.g { position: absolute; display: block; font: 900 1em/.82 var(--f-ming); user-select: none; -webkit-user-select: none; }
+.g::before, .g::after { content: attr(data-t); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; clip-path: inset(0 0 100% 0); }
+.g::before { color: var(--mag); transform: translate(-.035em, .012em); animation: slice 2.9s steps(1) infinite; }
+.g::after { color: var(--bone); transform: translate(.035em, -.012em); animation: slice 3.7s steps(1) infinite reverse; }
+.g1 { left: -5vw; top: -1vh; font-size: clamp(11rem, 46vw, 36rem); color: var(--uv); z-index: 1; animation: driftA 13s ease-in-out infinite alternate; }
+.g2 { right: -3vw; top: 15vh; font-size: clamp(9rem, 38vw, 29rem); color: transparent; -webkit-text-stroke: 2px var(--mag); z-index: 3; animation: driftB 17s ease-in-out infinite alternate; }
+.g3 { left: 4vw; bottom: 3vh; font-size: clamp(10rem, 42vw, 32rem); color: var(--aub); -webkit-text-stroke: 1px var(--violet); z-index: 1; animation: driftC 11s ease-in-out infinite alternate; }
+@keyframes driftA {
+  0% { transform: rotate(-9deg); }
+  50% { transform: rotate(-5deg) translate(2vw, 1vh) skewX(-3deg); }
+  100% { transform: rotate(-12deg) translate(-1vw, 3vh); }
+}
+@keyframes driftB {
+  0% { transform: rotate(13deg); }
+  100% { transform: rotate(22deg) translate(-3vw, 5vh) scale(1.08); }
+}
+@keyframes driftC {
+  0% { transform: rotate(4deg); }
+  100% { transform: rotate(-6deg) translate(4vw, -2vh) skewY(-4deg); }
+}
+
+.instr { position: relative; z-index: 2; width: min(92vw, 82vh, 780px); height: min(92vw, 82vh, 780px); }
+.instr svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.i-out { fill: none; stroke: rgba(239, 227, 255, .2); stroke-width: 1; }
+.i-disc { fill: rgba(0, 0, 0, .62); }
+.i-ring { font: 800 30px var(--f-syne); fill: var(--bone); }
+.i-spin { animation: spin 52s linear infinite; }
+.i-dash { fill: none; stroke: var(--violet); stroke-width: 2; stroke-dasharray: 2 12; opacity: .75; animation: spin 34s linear infinite reverse; }
+.i-off { fill: none; stroke: rgba(176, 107, 255, .34); stroke-width: 2; }
+.i-glow { fill: none; stroke: var(--mag); stroke-width: 9; opacity: .32; }
+.i-on { fill: none; stroke: var(--bone); stroke-width: 3; animation: flick 3.1s steps(1) infinite; }
+.i-num { font: 800 44px var(--f-syne); fill: var(--bone); text-anchor: middle; font-variant-numeric: tabular-nums; }
+@keyframes flick { 0% { opacity: 1; } 41% { opacity: .25; } 43% { opacity: 1; } 77% { opacity: .5; } 78% { opacity: 1; } }
+
+#eyeG { cursor: pointer; }
+.e-lid { fill: none; stroke: var(--bone); stroke-width: 5; stroke-linejoin: round; }
+.e-lash { fill: none; stroke: var(--bone); stroke-width: 3; stroke-linecap: round; }
+.e-crease { fill: none; stroke: var(--violet); stroke-width: 2; opacity: .7; }
+.e-vein { fill: none; stroke: var(--mag); stroke-width: 1.4; opacity: .55; }
+.e-st1 { fill: none; stroke: rgba(255, 255, 255, .4); stroke-width: 1.5; animation: spin 46s linear infinite; }
+.e-st2 { fill: none; stroke: rgba(0, 0, 0, .5); stroke-width: 2.5; animation: spin 70s linear infinite reverse; }
+.e-limb { fill: none; stroke: #12032a; stroke-width: 9; opacity: .85; }
+.e-shade { fill: none; stroke: #000; stroke-opacity: .38; stroke-width: 56; }
+
+.tag {
+  position: absolute; z-index: 4; right: 6vw; bottom: 8vh; margin: 0;
+  font: 400 clamp(1.8rem, 6.6vw, 4.8rem)/1 var(--f-goth); color: var(--bone);
+  transform: rotate(-5deg); text-shadow: .045em .045em 0 var(--mag), -.03em -.02em 0 var(--uv); white-space: nowrap;
+}
+.tag b { font: 800 .58em/1 var(--f-syne); letter-spacing: -.01em; vertical-align: .14em; margin-right: .15em; }
+.stamp { position: absolute; z-index: 4; right: 12px; top: 50%; margin: 0; writing-mode: vertical-rl; transform: translateY(-50%); font-size: 12px; color: var(--violet); white-space: nowrap; }
+.stamp b { color: var(--bone); font-weight: 800; margin-top: .8em; }
+.stamp::after { content: "▮"; color: var(--mag); margin-top: .4em; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ============ 橫掃的字帶 ============ */
+.band {
+  position: relative; z-index: 4; width: 130vw; margin: 0 0 0 -15vw; overflow: hidden; white-space: nowrap;
+  padding: .3em 0 .26em; font: 800 clamp(1.3rem, 4.6vw, 3.3rem)/1 var(--f-syne); transform: rotate(var(--rot, -3deg));
+}
+.band + .band { margin-top: -1em; }
+.band-1 { --rot: -3deg; --dur: 26s; }
+.band-2 { --rot: 2deg; --dur: 21s; }
+.band-3 { --rot: -2deg; --dur: 30s; }
+.band-4 { --rot: 3deg; --dur: 23s; }
+.trk { display: inline-block; animation: mq var(--dur, 24s) linear infinite; }
+.band.rev .trk { animation-direction: reverse; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.band.a { background: var(--uv); color: var(--black); }
+.band.b { background: var(--black); color: var(--mag); box-shadow: 0 0 0 1px var(--mag); font-family: var(--f-ming); font-weight: 900; }
+.band.c { background: var(--bone); color: var(--aub); }
+
+/* ============ 各段共用 ============ */
+.sec { position: relative; padding: clamp(80px, 14vh, 160px) 0 clamp(70px, 11vh, 130px); }
+.ttl {
+  position: absolute; z-index: 0; top: clamp(6px, 2vh, 30px); margin: 0;
+  font: 900 clamp(7rem, 30vw, 23rem)/.85 var(--f-ming); color: transparent;
+  -webkit-text-stroke: 1.5px rgba(176, 107, 255, .75); white-space: nowrap; pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+.ttl::before, .ttl::after { content: attr(data-t); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; clip-path: inset(0 0 100% 0); }
+.ttl::before { color: rgba(255, 43, 214, .85); animation: slice 4.3s steps(1) infinite; }
+.ttl::after { color: rgba(239, 227, 255, .8); animation: slice 5.1s steps(1) infinite reverse; }
+#s-exits .ttl { left: -2vw; transform: rotate(-6deg); }
+#s-sheet .ttl { right: -3vw; transform: rotate(8deg); }
+#s-tri .ttl { left: 2vw; transform: rotate(-3deg); }
+.say { position: relative; z-index: 1; margin: 0 9vw clamp(26px, 5vh, 56px); max-width: 30em; font-size: clamp(14px, 1.7vw, 19px); }
+#s-sheet .say { margin-left: auto; text-align: right; }
+
+/* ============ 連結 ============ */
+#exits {
+  position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: clamp(18px, 3.4vw, 40px) clamp(14px, 2.6vw, 34px); max-width: 1180px; margin: 0 auto; padding: 2vh 6vw;
+}
+#exits a {
+  --r: 0deg; --fs: 1; --by: 9px;
+  position: relative; display: inline-block; max-width: 100%; white-space: nowrap;
+  font: 800 calc(clamp(1.35rem, 4.4vw, 3.2rem) * var(--fs))/1.05 var(--f-syne); letter-spacing: -.01em; text-decoration: none;
+  padding: .34em .52em .3em; color: var(--black); background: var(--violet); box-shadow: .13em .13em 0 var(--mag);
+  rotate: var(--r);
+  transition: rotate .22s cubic-bezier(.2, 1.7, .4, 1), scale .22s cubic-bezier(.2, 1.7, .4, 1), background-color .12s, color .12s, box-shadow .12s;
+  animation: bob var(--dur, 6s) ease-in-out var(--dly, 0s) infinite alternate;
+}
+@keyframes bob { from { translate: 0 calc(var(--by) * -1); } to { translate: 0 var(--by); } }
+#exits a.v0 { text-transform: uppercase; }
+#exits a.v1 { background: var(--black); color: var(--bone); box-shadow: 0 0 0 2px var(--violet), .16em .16em 0 var(--uv); }
+#exits a.v2 { background: var(--mag); box-shadow: .13em .13em 0 var(--bone); }
+#exits a.v3 { background: var(--bone); color: var(--aub); font-family: var(--f-ming); font-weight: 900; box-shadow: .13em .13em 0 var(--uv); text-transform: uppercase; }
+#exits a.v4 { background: rgba(0, 0, 0, .8); color: var(--mag); box-shadow: inset 0 0 0 2px var(--mag); border-radius: 999px; padding-inline: .75em; text-transform: uppercase; }
+#exits a.v5 { background: var(--uv); color: var(--bone); box-shadow: -.13em .13em 0 var(--mag); transform: skewX(-11deg); }
+#exits a:hover, #exits a:focus-visible {
+  rotate: 0deg; scale: 1.14; z-index: 5; background: var(--bone); color: var(--black);
+  box-shadow: .2em .2em 0 var(--mag), 0 0 70px rgba(176, 107, 255, .85); outline: none;
+}
+#exits a .sc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: inherit; overflow: hidden; white-space: nowrap; display: none; }
+#exits a.scr .lb { visibility: hidden; }
+#exits a.scr .sc { display: block; }
+#exits a.fit { animation: fit .45s steps(1) 1; }
+@keyframes fit {
+  0% { translate: -6px 3px; } 20% { translate: 7px -4px; } 40% { translate: -5px -6px; }
+  60% { translate: 6px 5px; } 80% { translate: -3px 2px; } 100% { translate: 0 0; }
+}
+.poem {
+  position: relative; z-index: 1; writing-mode: vertical-rl; width: max-content; height: max-content;
+  margin: clamp(34px, 7vh, 80px) 10vw 0 auto; font: 900 clamp(1.15rem, 2.6vw, 2.1rem)/1.7 var(--f-ming); letter-spacing: .28em;
+}
+
+/* ============ 瞳 ============ */
+.sheet {
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 14vw, 150px), 1fr));
+  gap: clamp(8px, 1.6vw, 18px); max-width: 1080px; margin: 0 auto; padding: 0 6vw; transform: rotate(-1.2deg);
+}
+.fr {
+  position: relative; margin: 0; padding: 7px 7px 5px; background: rgba(8, 2, 18, .86);
+  border: 1px solid rgba(176, 107, 255, .5); rotate: var(--r, 0deg); translate: 0 var(--y, 0); transition: scale .2s, rotate .2s;
+}
+.fr::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; opacity: .6;
+  background: repeating-linear-gradient(90deg, var(--violet) 0, var(--violet) 5px, transparent 5px, transparent 11px);
+}
+.fr svg { display: block; width: 100%; height: auto; }
+.fr .e-lid { stroke-width: 9; }
+.fr .e-lash { stroke-width: 6; }
+.fr .ball { animation: blink 9s linear infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes blink { 0%, 96.5%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.06); } }
+.cp { display: flex; justify-content: space-between; gap: 4px; margin-top: 3px; font-size: 10.5px; line-height: 1.3; color: var(--violet); font-variant-numeric: tabular-nums; }
+.cp span:last-child { color: var(--bone); font-weight: 800; }
+.fr.now { border-color: var(--mag); box-shadow: 0 0 0 1px var(--mag), 0 0 34px rgba(255, 43, 214, .5); }
+.fr:hover { scale: 1.3; rotate: 0deg; z-index: 3; }
+
+/* ============ 三相 ============ */
+.tri { position: relative; z-index: 1; width: min(94vw, 860px); height: min(94vw, 860px); margin: 0 auto; }
+.tri svg { display: block; width: 100%; height: 100%; overflow: visible; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.t-aura { fill: url(#gAura); }
+.t-g { fill: none; stroke: rgba(239, 227, 255, .26); stroke-width: 1; }
+.t-g0, .t-g4 { stroke: rgba(239, 227, 255, .5); }
+.t-g1 { stroke-dasharray: 3 9; animation: spin 90s linear infinite; }
+.t-g2 { stroke-dasharray: 14 6 2 6; animation: spin 120s linear infinite reverse; }
+.t-g3 { stroke-dasharray: 1 7; animation: spin 70s linear infinite; }
+.t-out { fill: none; stroke: var(--violet); stroke-width: 5; stroke-dasharray: 1 13; opacity: .7; animation: spin 150s linear infinite reverse; }
+.t-tick { fill: none; stroke: rgba(239, 227, 255, .2); stroke-width: 1; }
+.t-d { font: 500 19px var(--f-syne); fill: var(--bone); text-anchor: middle; dominant-baseline: central; opacity: .8; font-variant-numeric: tabular-nums; }
+.t-glow { fill: none; stroke-width: 12; opacity: .2; stroke-linejoin: round; stroke-linecap: round; }
+.t-core { fill: none; stroke-width: 2.6; stroke-linejoin: bevel; }
+.t-n { stroke: var(--black); stroke-width: 1.5; }
+.t-last { transform-box: fill-box; transform-origin: center; animation: pulse 1.1s ease-in-out infinite alternate; }
+@keyframes pulse { to { transform: scale(1.5); } }
+.t-needle { fill: none; stroke: var(--bone); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: .75; }
+.t-hub { fill: rgba(0, 0, 0, .84); stroke: rgba(239, 227, 255, .5); stroke-width: 1; }
+.t-rod { font: 500 30px var(--f-syne); fill: var(--violet); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.t-rov { font: 800 42px var(--f-syne); fill: var(--bone); font-variant-numeric: tabular-nums; }
+
+/* ============ 結尾 ============ */
+.end { position: relative; z-index: 1; padding: 8vh 6vw 16vh; text-align: center; font-size: 13px; color: var(--violet); }
+.fin { margin: 0 0 3vh; font: 400 clamp(5rem, 22vw, 15rem)/1 var(--f-goth); color: transparent; -webkit-text-stroke: 1.5px var(--mag); transform: rotate(178deg); }
+
+/* ============ 蓋在最上面的雜訊 ============ */
+.grain { position: fixed; left: -120px; top: -120px; right: -120px; bottom: -120px; z-index: 6; pointer-events: none; opacity: .13; background-size: 160px 160px; animation: grain .8s steps(1) infinite; }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-37px, 22px); } 33% { transform: translate(51px, -44px); }
+  50% { transform: translate(-18px, 61px); } 67% { transform: translate(66px, 13px); } 83% { transform: translate(-55px, -29px); }
+}
+.scan {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .3) 0, rgba(0, 0, 0, .3) 1px, transparent 1px, transparent 3px);
+}
+.vig {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, .72) 100%);
+}
+.gb {
+  position: fixed; left: 0; top: 0; width: 100vw; height: 20px; z-index: 7; pointer-events: none; opacity: 0;
+  background: rgba(176, 107, 255, .06);
+  -webkit-backdrop-filter: hue-rotate(24deg) saturate(1.7) brightness(1.3);
+  backdrop-filter: hue-rotate(24deg) saturate(1.7) brightness(1.3);
+}
+.gb.on { opacity: 1; }
+
+.w { position: absolute; white-space: nowrap; rotate: var(--rot, 0deg); opacity: 0; font-size: var(--fz, 20px); line-height: 1.1; animation: wh var(--life, 4s) steps(24) forwards; }
+.w0 { font-family: var(--f-ming); font-weight: 900; color: var(--bone); }
+.w1 { font-family: var(--f-syne); font-weight: 500; color: var(--mag); background: var(--black); padding: .1em .4em; }
+.w2 { font-family: var(--f-goth); font-weight: 400; color: var(--violet); }
+.w3 { font-family: var(--f-syne); font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--bone); }
+@keyframes wh {
+  0% { opacity: 0; translate: -12px 0; } 6% { opacity: .9; } 10% { opacity: .2; } 14% { opacity: .85; translate: 0 0; }
+  80% { opacity: .7; } 86% { opacity: .1; } 90% { opacity: .6; } 100% { opacity: 0; translate: 10px -6px; }
+}
+
+#fx { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 8; overflow: hidden; pointer-events: none; }
+.bz { position: absolute; translate: -50% -50%; font: 900 22px/1 var(--f-ming); font-style: normal; animation: bz .75s cubic-bezier(.1, .7, .3, 1) forwards; }
+@keyframes bz { to { translate: calc(-50% + var(--dx)) calc(-50% + var(--dy)); rotate: var(--rt); opacity: 0; scale: .3; } }
+.rg { position: absolute; width: 300px; height: 300px; margin: -150px 0 0 -150px; border: 1px solid var(--mag); border-radius: 50%; scale: 0; animation: rg .6s ease-out forwards; }
+@keyframes rg { to { scale: 1; opacity: 0; } }
+
+.cur {
+  position: fixed; left: 0; top: 0; width: 38px; height: 38px; margin: -19px 0 0 -19px;
+  border: 1px solid var(--bone); border-radius: 50%; z-index: 9; pointer-events: none; opacity: 0;
+  transition: opacity .3s, width .2s, height .2s, margin .2s, border-color .2s;
+}
+.cur.live { opacity: .85; }
+.cur.hot { width: 86px; height: 86px; margin: -43px 0 0 -43px; border-color: var(--mag); border-style: dashed; animation: spinR 3s linear infinite; }
+@keyframes spinR { to { rotate: 360deg; } }
+
+/* ============ 固定按鈕與提示列 ============ */
+#calm {
+  position: fixed; right: 12px; bottom: 12px; z-index: 10;
+  font: 800 12px/1 var(--f-syne); color: var(--bone); background: rgba(0, 0, 0, .82);
+  border: 1px solid var(--violet); padding: .7em .9em; cursor: pointer;
+}
+#calm:hover, #calm:focus-visible { background: var(--bone); color: var(--black); outline: none; }
+
+#privacy-note {
+  position: fixed; left: 12px; bottom: 12px; z-index: 10; white-space: nowrap;
+  font: 800 12px/1 var(--f-syne, system-ui, sans-serif); color: var(--bone, #f2ece3);
+  background: rgba(0, 0, 0, .82); border: 1px solid var(--violet, #8b5cf6);
+  padding: .7em .9em; text-decoration: none;
+}
+#privacy-note:hover, #privacy-note:focus-visible { background: var(--bone, #f2ece3); color: var(--black, #000); outline: none; }
+
+#timer-btn {
+  position: fixed; top: 12px; right: 12px; z-index: 10; white-space: nowrap;
+  font: 800 12px/1 var(--f-syne, system-ui, sans-serif); color: var(--bone, #f2ece3);
+  background: rgba(0, 0, 0, .82); border: 1px solid var(--violet, #8b5cf6);
+  padding: .7em .9em; text-decoration: none;
+}
+#timer-btn:hover, #timer-btn:focus-visible { background: var(--bone, #f2ece3); color: var(--black, #000); outline: none; }
+
+#oops {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 30;
+  background: var(--mag); color: var(--black); font: 800 13px/1.6 var(--f-syne);
+  padding: 10px 14px; white-space: pre-wrap;
+}
+
+/* ============ 暫停與響應式 ============ */
+.calm *, .calm *::before, .calm *::after { animation-play-state: paused !important; }
+.calm .fr .ball, .calm .i-on { animation: none !important; }
+.calm #whispers, .calm .gb, .calm .cur, .calm #fx { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.go) *, html:not(.go) *::before, html:not(.go) *::after { animation-play-state: paused !important; }
+  html:not(.go) .fr .ball, html:not(.go) .i-on { animation: none !important; }
+}
+@media (max-width: 600px) {
+  .instr { width: min(86vw, 82vh); height: min(86vw, 82vh); }
+  .t-d { font-size: 27px; }
+  .stamp { font-size: 11px; right: 6px; }
+  .tag { right: 9vw; bottom: 6vh; }
+  #exits a { white-space: normal; overflow-wrap: anywhere; }
+}
